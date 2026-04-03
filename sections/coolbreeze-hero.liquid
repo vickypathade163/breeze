@@ -1,0 +1,145 @@
+{{ 'coolbreeze-custom.css' | asset_url | stylesheet_tag }}
+
+<section class="cb-hero" id="hero">
+  <div class="cb-particles">
+    <div class="cb-particle"></div>
+    <div class="cb-particle"></div>
+    <div class="cb-particle"></div>
+    <div class="cb-particle"></div>
+    <div class="cb-particle"></div>
+    <div class="cb-particle"></div>
+  </div>
+
+  <div class="cb-hero__container page-width">
+    <div class="cb-hero__content">
+      <div class="cb-hero__badge">{{ section.settings.badge_text }}</div>
+      <h1 class="cb-hero__title">
+        {{ section.settings.title_line1 }} <br>
+        <span>{{ section.settings.title_highlight }}</span>
+      </h1>
+      <p class="cb-hero__subtitle">{{ section.settings.subtitle }}</p>
+
+      <div class="cb-hero__cta-group">
+        <a href="{{ section.settings.cta_link }}" class="cb-hero__cta cb-hero__cta--primary">
+          {{ section.settings.cta_text }}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="{{ section.settings.cta2_link }}" class="cb-hero__cta cb-hero__cta--secondary">
+          {{ section.settings.cta2_text }}
+        </a>
+      </div>
+
+      <div class="cb-hero__stats">
+        {% for block in section.blocks %}
+          {% if block.type == 'stat' %}
+            <div class="cb-hero__stat" {{ block.shopify_attributes }}>
+              <div class="cb-hero__stat-number">{{ block.settings.number }}</div>
+              <div class="cb-hero__stat-label">{{ block.settings.label }}</div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="cb-hero__image">
+      {% if section.settings.hero_image != blank %}
+        {{ section.settings.hero_image | image_url: width: 800 | image_tag: loading: 'eager', alt: section.settings.title_highlight }}
+      {% else %}
+        <div style="width:500px;height:500px;background:rgba(14,165,233,0.1);border-radius:20px;display:flex;align-items:center;justify-content:center;">
+          <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="rgba(14,165,233,0.4)" stroke-width="1"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CoolBreeze Hero",
+  "tag": "section",
+  "class": "coolbreeze-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "#1 Rated Portable Fans in USA"
+    },
+    {
+      "type": "text",
+      "id": "title_line1",
+      "label": "Title Line 1",
+      "default": "Stay Cool"
+    },
+    {
+      "type": "text",
+      "id": "title_highlight",
+      "label": "Title Highlight (Gradient)",
+      "default": "Anywhere You Go."
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Premium portable cooling fans designed for the modern American lifestyle. From your desk to the great outdoors — effortless cooling in seconds."
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Primary CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Primary CTA Text",
+      "default": "Shop Best Sellers"
+    },
+    {
+      "type": "url",
+      "id": "cta2_link",
+      "label": "Secondary CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "cta2_text",
+      "label": "Secondary CTA Text",
+      "default": "View All Fans"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat Counter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "50K+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Happy Customers"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CoolBreeze Hero",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "50K+", "label": "Happy Customers" } },
+        { "type": "stat", "settings": { "number": "4.9", "label": "Star Rating" } },
+        { "type": "stat", "settings": { "number": "Free", "label": "USA Shipping" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

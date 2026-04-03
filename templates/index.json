@@ -1,0 +1,304 @@
+{
+  "sections": {
+    "coolbreeze_hero": {
+      "type": "coolbreeze-hero",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "number": "50K+",
+            "label": "Happy Customers"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "number": "4.9",
+            "label": "Star Rating"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "number": "Free",
+            "label": "USA Shipping"
+          }
+        }
+      },
+      "block_order": ["stat_1", "stat_2", "stat_3"],
+      "settings": {
+        "badge_text": "#1 Rated Portable Fans in USA",
+        "title_line1": "Stay Cool",
+        "title_highlight": "Anywhere You Go.",
+        "subtitle": "Premium portable cooling fans designed for the modern American lifestyle. From your desk to the great outdoors — effortless cooling in seconds.",
+        "cta_text": "Shop Best Sellers",
+        "cta_link": "shopify://collections/all",
+        "cta2_text": "View All Fans",
+        "cta2_link": "shopify://collections/all"
+      }
+    },
+    "coolbreeze_features": {
+      "type": "coolbreeze-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "🚚",
+            "title": "Free USA Shipping",
+            "description": "Free fast shipping on every order, no minimum required"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "🔄",
+            "title": "30-Day Returns",
+            "description": "Not satisfied? Return within 30 days for a full refund"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "🛡️",
+            "title": "2-Year Warranty",
+            "description": "Every fan backed by our comprehensive 2-year warranty"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "💬",
+            "title": "24/7 Support",
+            "description": "US-based customer support team ready to help anytime"
+          }
+        }
+      },
+      "block_order": ["feature_1", "feature_2", "feature_3", "feature_4"],
+      "settings": {}
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Best Selling Fans",
+        "heading_size": "h2",
+        "collection": "all",
+        "products_to_show": 9,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-1",
+        "show_view_all": true,
+        "view_all_style": "link",
+        "swipe_on_mobile": true,
+        "image_ratio": "adapt",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "enable_quick_add": true,
+        "columns_mobile": "2",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "coolbreeze_trust": {
+      "type": "coolbreeze-trust",
+      "blocks": {
+        "item_1": {
+          "type": "trust_item",
+          "settings": {
+            "title": "Premium Quality Materials",
+            "description": "Built with durable ABS plastic and brushless motors that last for years"
+          }
+        },
+        "item_2": {
+          "type": "trust_item",
+          "settings": {
+            "title": "Eco-Friendly Cooling",
+            "description": "Uses up to 90% less energy than traditional AC units"
+          }
+        },
+        "item_3": {
+          "type": "trust_item",
+          "settings": {
+            "title": "Designed for Americans",
+            "description": "USB-C compatible, 110V safe, and built for US power standards"
+          }
+        },
+        "item_4": {
+          "type": "trust_item",
+          "settings": {
+            "title": "50,000+ Happy Customers",
+            "description": "Join thousands who already made the switch to portable cooling"
+          }
+        },
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "🏆",
+            "title": "Best Seller 2026",
+            "description": "Top-rated portable fans"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "⭐",
+            "title": "4.9/5 Stars",
+            "description": "From 12,000+ reviews"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "🇺🇸",
+            "title": "USA Support",
+            "description": "Based in the United States"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "🔒",
+            "title": "Secure Checkout",
+            "description": "256-bit SSL encryption"
+          }
+        }
+      },
+      "block_order": ["item_1", "item_2", "item_3", "item_4", "badge_1", "badge_2", "badge_3", "badge_4"],
+      "settings": {
+        "label": "Why CoolBreeze?",
+        "title": "Cooling You Can Count On",
+        "description": "We're not just selling fans — we're delivering comfort. Every CoolBreeze product is tested, certified, and backed by real customer love."
+      }
+    },
+    "coolbreeze_testimonials": {
+      "type": "coolbreeze-testimonials",
+      "blocks": {
+        "review_1": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Sarah M.",
+            "text": "This little fan is a game-changer! I use it at my desk all day and it keeps me so comfortable. The mist feature is incredible — feels like a mini AC. Way better than I expected for the price!"
+          }
+        },
+        "review_2": {
+          "type": "testimonial",
+          "settings": {
+            "name": "James R.",
+            "text": "Bought the neck fan for my Disney trip and I honestly don't know how I survived without it before. 8 hours of battery life is no joke. My whole family wants one now."
+          }
+        },
+        "review_3": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Michelle T.",
+            "text": "I work from home and my office gets so hot in summer. The PolarCube literally cooled my entire room down in minutes. Already ordered one for my mom. The LED lights are a nice bonus too!"
+          }
+        },
+        "review_4": {
+          "type": "testimonial",
+          "settings": {
+            "name": "David K.",
+            "text": "Super impressed with the build quality. This isn't some cheap plastic toy — it's a real cooling solution. Free shipping was a nice touch too. Will definitely be buying more as gifts."
+          }
+        },
+        "review_5": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Lisa P.",
+            "text": "The handheld fan is my summer purse essential now. It folds up so small but blows surprisingly hard. Used it at an outdoor concert last weekend and everyone around me was jealous!"
+          }
+        },
+        "review_6": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Carlos G.",
+            "text": "Ordered the 3-in-1 cooler for my dorm room and it's been running 24/7 since it arrived. My roommate got one too after seeing how well it works. Best $30 I've spent this year."
+          }
+        }
+      },
+      "block_order": ["review_1", "review_2", "review_3", "review_4", "review_5", "review_6"],
+      "settings": {
+        "label": "Real Reviews",
+        "title": "Loved by 50,000+ Americans",
+        "description": "Don't just take our word for it — hear from customers who stay cool with CoolBreeze."
+      }
+    },
+    "coolbreeze_faq": {
+      "type": "coolbreeze-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "We offer free standard shipping across the USA which takes 3-5 business days. Express shipping is also available at checkout for 1-2 business day delivery."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Are these fans really powerful enough to cool me down?",
+            "answer": "Absolutely! Our fans use advanced evaporative cooling and mist technology that can lower the surrounding temperature by up to 10°F. They're designed for personal cooling within 3-6 feet and work great for desks, bedside, or on-the-go use."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does the battery last?",
+            "answer": "Battery life varies by model. Our handheld fans last up to 6 hours, neck fans up to 8 hours, and mist fans 4-8 hours depending on the speed setting. All models can be charged via USB while in use."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "We offer a hassle-free 30-day return policy. If you're not completely satisfied with your CoolBreeze fan, simply return it within 30 days for a full refund — no questions asked. We even provide a prepaid return label."
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use these fans outdoors?",
+            "answer": "Yes! All our fans are designed for both indoor and outdoor use. They're USB rechargeable and fully portable. Our mist fans and neck fans are especially popular for outdoor events, camping, beach trips, and theme parks."
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do the mist fans leak water?",
+            "answer": "No! Our mist fans use ultrafine atomization technology that creates a super-fine mist that evaporates almost instantly. You'll feel the cooling effect without getting wet. The water tanks are also sealed to prevent any leaking."
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "What warranty do you offer?",
+            "answer": "All CoolBreeze fans come with a minimum 2-year manufacturer warranty. Our premium FrostZone model includes an industry-leading 10-year warranty. If anything goes wrong, we'll replace it free of charge."
+          }
+        }
+      },
+      "block_order": ["faq_1", "faq_2", "faq_3", "faq_4", "faq_5", "faq_6", "faq_7"],
+      "settings": {
+        "label": "Got Questions?",
+        "title": "Frequently Asked Questions",
+        "description": "Everything you need to know about our portable fans and cooling solutions."
+      }
+    },
+    "coolbreeze_newsletter": {
+      "type": "coolbreeze-newsletter",
+      "settings": {
+        "title": "Get 15% Off Your First Order",
+        "description": "Join 50,000+ CoolBreeze fans and get exclusive deals, new product alerts, and a 15% welcome discount.",
+        "placeholder": "Enter your email address",
+        "button_text": "Get 15% Off"
+      }
+    }
+  },
+  "order": [
+    "coolbreeze_hero",
+    "coolbreeze_features",
+    "featured_collection",
+    "coolbreeze_trust",
+    "coolbreeze_testimonials",
+    "coolbreeze_faq",
+    "coolbreeze_newsletter"
+  ]
+}

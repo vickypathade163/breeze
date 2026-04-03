@@ -1,0 +1,132 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title"
+        },
+        "price": {
+          "type": "price"
+        },
+        "custom_trust": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'coolbreeze-product-trust' %}"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "description": {
+          "type": "description"
+        },
+        "collapsible-row-0": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Specifications",
+            "icon": "lightning_bolt",
+            "content": "<ul><li>USB-C powered (5V/2A)</li><li>Multi-speed settings</li><li>Rechargeable lithium battery</li><li>Compact portable design</li><li>Low noise operation (<40dB)</li></ul>",
+            "page": ""
+          }
+        },
+        "collapsible-row-1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & Returns",
+            "icon": "truck",
+            "content": "<p><strong>Free Standard Shipping:</strong> 3-5 business days across the USA.<br><strong>Express Shipping:</strong> 1-2 business days (available at checkout).<br><strong>30-Day Returns:</strong> Full refund, no questions asked. Prepaid return label included.</p>",
+            "page": ""
+          }
+        },
+        "collapsible-row-2": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Warranty",
+            "icon": "heart",
+            "content": "<p>Every CoolBreeze fan comes with a <strong>2-year manufacturer warranty</strong>. Our FrostZone model includes an industry-leading <strong>10-year warranty</strong>. If anything goes wrong, we'll replace it free of charge.</p>",
+            "page": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "custom_trust",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "collapsible-row-0",
+        "collapsible-row-1",
+        "collapsible-row-2",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "gallery_layout": "stacked",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "mobile_thumbnails": "show",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "sticky_cart": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"cb-sticky-cart\">\n  <div class=\"cb-sticky-cart__inner\">\n    <div class=\"cb-sticky-cart__info\">\n      {% if product.featured_image %}\n        <img class=\"cb-sticky-cart__image\" src=\"{{ product.featured_image | image_url: width: 100 }}\" alt=\"{{ product.title }}\">\n      {% endif %}\n      <div>\n        <div class=\"cb-sticky-cart__title\">{{ product.title }}</div>\n        <div class=\"cb-sticky-cart__price\">{{ product.price | money }}</div>\n      </div>\n    </div>\n    <button class=\"cb-sticky-cart__btn\" type=\"button\">Add to Cart</button>\n  </div>\n</div>"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You May Also Like",
+        "heading_size": "h2",
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sticky_cart",
+    "related-products"
+  ]
+}

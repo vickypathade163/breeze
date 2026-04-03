@@ -1,0 +1,59 @@
+{{ 'coolbreeze-custom.css' | asset_url | stylesheet_tag }}
+
+<section class="cb-features cb-reveal" id="features">
+  <div class="cb-features__grid page-width">
+    {% for block in section.blocks %}
+      <div class="cb-feature" {{ block.shopify_attributes }}>
+        <div class="cb-feature__icon">{{ block.settings.icon }}</div>
+        <div class="cb-feature__title">{{ block.settings.title }}</div>
+        <div class="cb-feature__desc">{{ block.settings.description }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CoolBreeze Features",
+  "tag": "section",
+  "class": "coolbreeze-features",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (Emoji)",
+          "default": "🚚"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Free shipping on all orders across the USA"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CoolBreeze Features",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "🚚", "title": "Free USA Shipping", "description": "Free fast shipping on every order, no minimum required" } },
+        { "type": "feature", "settings": { "icon": "🔄", "title": "30-Day Returns", "description": "Not satisfied? Return within 30 days for a full refund" } },
+        { "type": "feature", "settings": { "icon": "🛡️", "title": "2-Year Warranty", "description": "Every fan backed by our comprehensive 2-year warranty" } },
+        { "type": "feature", "settings": { "icon": "💬", "title": "24/7 Support", "description": "US-based customer support team ready to help anytime" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,86 @@
+{{ 'coolbreeze-custom.css' | asset_url | stylesheet_tag }}
+
+<section class="cb-testimonials cb-reveal" id="reviews">
+  <div class="cb-section-header">
+    <div class="cb-section-header__label" style="background:rgba(255,255,255,0.1);color:#7dd3fc;">{{ section.settings.label }}</div>
+    <h2 class="cb-section-header__title">{{ section.settings.title }}</h2>
+    <p class="cb-section-header__desc">{{ section.settings.description }}</p>
+  </div>
+
+  <div class="cb-testimonials__grid page-width">
+    {% for block in section.blocks %}
+      <div class="cb-testimonial" {{ block.shopify_attributes }}>
+        <div class="cb-testimonial__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="cb-testimonial__text">"{{ block.settings.text }}"</p>
+        <div class="cb-testimonial__author">
+          <div class="cb-testimonial__avatar">{{ block.settings.name | slice: 0 }}</div>
+          <div>
+            <div class="cb-testimonial__name">{{ block.settings.name }}</div>
+            <div class="cb-testimonial__verified">&#10003; Verified Purchase</div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CoolBreeze Testimonials",
+  "tag": "section",
+  "class": "coolbreeze-testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Real Reviews"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Loved by 50,000+ Americans"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Section Description",
+      "default": "Don't just take our word for it — hear from customers who stay cool with CoolBreeze."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name",
+          "default": "Sarah M."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review Text",
+          "default": "This little fan is a game-changer! I use it at my desk all day and it keeps me so comfortable. Way better than I expected for the price."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CoolBreeze Testimonials",
+      "blocks": [
+        { "type": "testimonial", "settings": { "name": "Sarah M.", "text": "This little fan is a game-changer! I use it at my desk all day and it keeps me so comfortable. The mist feature is incredible — feels like a mini AC. Way better than I expected for the price!" } },
+        { "type": "testimonial", "settings": { "name": "James R.", "text": "Bought the neck fan for my Disney trip and I honestly don't know how I survived without it before. 8 hours of battery life is no joke. My whole family wants one now." } },
+        { "type": "testimonial", "settings": { "name": "Michelle T.", "text": "I work from home and my office gets so hot in summer. The PolarCube literally cooled my entire room down in minutes. Already ordered one for my mom. The LED lights are a nice bonus too!" } },
+        { "type": "testimonial", "settings": { "name": "David K.", "text": "Super impressed with the build quality. This isn't some cheap plastic toy — it's a real cooling solution. Free shipping was a nice touch too. Will definitely be buying more as gifts." } },
+        { "type": "testimonial", "settings": { "name": "Lisa P.", "text": "The handheld fan is my summer purse essential now. It folds up so small but blows surprisingly hard. Used it at an outdoor concert last weekend and everyone around me was jealous!" } },
+        { "type": "testimonial", "settings": { "name": "Carlos G.", "text": "Ordered the 3-in-1 cooler for my dorm room and it's been running 24/7 since it arrived. My roommate got one too after seeing how well it works. Best $30 I've spent this year." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

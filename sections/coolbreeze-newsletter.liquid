@@ -1,0 +1,60 @@
+{{ 'coolbreeze-custom.css' | asset_url | stylesheet_tag }}
+
+<section class="cb-newsletter cb-reveal">
+  <div class="page-width">
+    <h2 class="cb-newsletter__title">{{ section.settings.title }}</h2>
+    <p class="cb-newsletter__desc">{{ section.settings.description }}</p>
+
+    {% form 'customer', class: 'cb-newsletter__form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input
+        type="email"
+        name="contact[email]"
+        class="cb-newsletter__input"
+        placeholder="{{ section.settings.placeholder }}"
+        required
+        autocomplete="email"
+      >
+      <button type="submit" class="cb-newsletter__btn">{{ section.settings.button_text }}</button>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CoolBreeze Newsletter",
+  "tag": "section",
+  "class": "coolbreeze-newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Get 15% Off Your First Order"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Join 50,000+ CoolBreeze fans and get exclusive deals, new product alerts, and a 15% welcome discount."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email Placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Get 15% Off"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CoolBreeze Newsletter"
+    }
+  ]
+}
+{% endschema %}

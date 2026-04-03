@@ -1,0 +1,85 @@
+{{ 'coolbreeze-custom.css' | asset_url | stylesheet_tag }}
+
+<section class="cb-faq cb-reveal" id="faq">
+  <div class="cb-section-header">
+    <div class="cb-section-header__label">{{ section.settings.label }}</div>
+    <h2 class="cb-section-header__title">{{ section.settings.title }}</h2>
+    <p class="cb-section-header__desc">{{ section.settings.description }}</p>
+  </div>
+
+  <div class="cb-faq__container">
+    {% for block in section.blocks %}
+      <div class="cb-faq__item" {{ block.shopify_attributes }}>
+        <button class="cb-faq__question" onclick="this.parentElement.classList.toggle('active')">
+          {{ block.settings.question }}
+          <span class="cb-faq__icon">+</span>
+        </button>
+        <div class="cb-faq__answer">
+          <p>{{ block.settings.answer }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CoolBreeze FAQ",
+  "tag": "section",
+  "class": "coolbreeze-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Got Questions?"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Section Description",
+      "default": "Everything you need to know about our portable fans and cooling solutions."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does shipping take?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "We offer free standard shipping across the USA which takes 3-5 business days. Express shipping is also available at checkout for 1-2 business day delivery."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CoolBreeze FAQ",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "How long does shipping take?", "answer": "We offer free standard shipping across the USA which takes 3-5 business days. Express shipping is also available at checkout for 1-2 business day delivery." } },
+        { "type": "faq", "settings": { "question": "Are these fans really powerful enough to cool me down?", "answer": "Absolutely! Our fans use advanced evaporative cooling and mist technology that can lower the surrounding temperature by up to 10°F. They're designed for personal cooling within 3-6 feet and work great for desks, bedside, or on-the-go use." } },
+        { "type": "faq", "settings": { "question": "How long does the battery last?", "answer": "Battery life varies by model. Our handheld fans last up to 6 hours, neck fans up to 8 hours, and mist fans 4-8 hours depending on the speed setting. All models can be charged via USB while in use." } },
+        { "type": "faq", "settings": { "question": "What is your return policy?", "answer": "We offer a hassle-free 30-day return policy. If you're not completely satisfied with your CoolBreeze fan, simply return it within 30 days for a full refund — no questions asked. We even provide a prepaid return label." } },
+        { "type": "faq", "settings": { "question": "Can I use these fans outdoors?", "answer": "Yes! All our fans are designed for both indoor and outdoor use. They're USB rechargeable and fully portable. Our mist fans and neck fans are especially popular for outdoor events, camping, beach trips, and theme parks." } },
+        { "type": "faq", "settings": { "question": "Do the mist fans leak water?", "answer": "No! Our mist fans use ultrafine atomization technology that creates a super-fine mist that evaporates almost instantly. You'll feel the cooling effect without getting wet. The water tanks are also sealed to prevent any leaking." } },
+        { "type": "faq", "settings": { "question": "What warranty do you offer?", "answer": "All CoolBreeze fans come with a minimum 2-year manufacturer warranty. Our premium FrostZone model includes an industry-leading 10-year warranty. If anything goes wrong, we'll replace it free of charge." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

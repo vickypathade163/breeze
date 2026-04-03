@@ -1,0 +1,126 @@
+{{ 'coolbreeze-custom.css' | asset_url | stylesheet_tag }}
+
+<section class="cb-trust cb-reveal" id="why-us">
+  <div class="cb-trust__grid page-width">
+    <div class="cb-trust__content">
+      <div class="cb-section-header" style="text-align:left;margin:0;">
+        <div class="cb-section-header__label">{{ section.settings.label }}</div>
+        <h2 class="cb-section-header__title">{{ section.settings.title }}</h2>
+        <p class="cb-section-header__desc">{{ section.settings.description }}</p>
+      </div>
+
+      <ul class="cb-trust__list">
+        {% for block in section.blocks %}
+          {% if block.type == 'trust_item' %}
+            <li {{ block.shopify_attributes }}>
+              <div class="cb-trust__check">&#10003;</div>
+              <div>
+                <div class="cb-trust__item-title">{{ block.settings.title }}</div>
+                <div class="cb-trust__item-desc">{{ block.settings.description }}</div>
+              </div>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="cb-trust__badges">
+      {% for block in section.blocks %}
+        {% if block.type == 'badge' %}
+          <div class="cb-trust__badge" {{ block.shopify_attributes }}>
+            <div class="cb-trust__badge-icon">{{ block.settings.icon }}</div>
+            <div class="cb-trust__badge-title">{{ block.settings.title }}</div>
+            <div class="cb-trust__badge-desc">{{ block.settings.description }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CoolBreeze Trust",
+  "tag": "section",
+  "class": "coolbreeze-trust",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Why CoolBreeze?"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Cooling You Can Count On"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Section Description",
+      "default": "We're not just selling fans — we're delivering comfort. Every CoolBreeze product is tested, certified, and backed by real customer love."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Premium Quality"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Every product goes through rigorous quality testing"
+        }
+      ]
+    },
+    {
+      "type": "badge",
+      "name": "Trust Badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (Emoji)",
+          "default": "🏆"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Best Seller"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "#1 on portable fans"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CoolBreeze Trust",
+      "blocks": [
+        { "type": "trust_item", "settings": { "title": "Premium Quality Materials", "description": "Built with durable ABS plastic and brushless motors that last for years" } },
+        { "type": "trust_item", "settings": { "title": "Eco-Friendly Cooling", "description": "Uses up to 90% less energy than traditional AC units" } },
+        { "type": "trust_item", "settings": { "title": "Designed for Americans", "description": "USB-C compatible, 110V safe, and built for US power standards" } },
+        { "type": "trust_item", "settings": { "title": "50,000+ Happy Customers", "description": "Join thousands who already made the switch to portable cooling" } },
+        { "type": "badge", "settings": { "icon": "🏆", "title": "Best Seller 2026", "description": "Top-rated portable fans" } },
+        { "type": "badge", "settings": { "icon": "⭐", "title": "4.9/5 Stars", "description": "From 12,000+ reviews" } },
+        { "type": "badge", "settings": { "icon": "🇺🇸", "title": "USA Support", "description": "Based in the United States" } },
+        { "type": "badge", "settings": { "icon": "🔒", "title": "Secure Checkout", "description": "256-bit SSL encryption" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
